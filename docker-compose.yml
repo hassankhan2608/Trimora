@@ -6,8 +6,6 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-trimora}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trimora}
       POSTGRES_DB: ${POSTGRES_DB:-trimora}
-    ports:
-      - "5432:5432"
     volumes:
       - trimora_db:/var/lib/postgresql/data
     healthcheck:
@@ -22,19 +20,15 @@ services:
     restart: unless-stopped
     environment:
       PORT: "8080"
-      BASE_URL: ${BASE_URL:-http://localhost:8080}
-      DATABASE_URL: ${DATABASE_URL}
-      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173}
-    ports:
-      - "8080:8080"
+      BASE_URL: ${BASE_URL:-}
+      DATABASE_URL: ${DATABASE_URL:-postgres://trimora:trimora@db:5432/trimora?sslmode=disable}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
 
   web:
     build: ./web
     restart: unless-stopped
     depends_on:
       - api
-    ports:
-      - "5173:80"
 
 volumes:
   trimora_db:
