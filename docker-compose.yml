@@ -20,9 +20,7 @@ services:
     restart: unless-stopped
     environment:
       PORT: "8080"
-      BASE_URL: ${BASE_URL:-}
-      DATABASE_URL: ${DATABASE_URL:-postgres://trimora:trimora@db:5432/trimora?sslmode=disable}
-      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+      DATABASE_URL: postgres://trimora:trimora@db:5432/trimora?sslmode=disable
 
   web:
     build: ./web
