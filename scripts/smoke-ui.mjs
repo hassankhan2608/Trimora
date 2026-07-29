@@ -48,7 +48,7 @@ async function runOn(label, contextOpts) {
     await page.locator("select").selectOption("1h");
     await page.locator("button[type=submit]").click();
 
-    await page.locator(".result").waitFor({ timeout: 5000 }).catch(() => {});
+    await page.locator(".result").waitFor({ timeout: 5000 }).catch(() => { });
     (await page.locator(".result").isVisible())
       ? ok("result panel visible")
       : fail("result panel", "not visible");
@@ -67,7 +67,7 @@ async function runOn(label, contextOpts) {
 
     // 6. Redirect via API works
     const code = shortHref?.split("/").pop();
-    const redirectResp = await page.request.get(`${API}/${code}`, { maxRedirects: 0 });
+    const redirectResp = await page.request.get(`${API}/r/${code}`, { maxRedirects: 0 });
     redirectResp.status() === 302 && redirectResp.headers().location === targetUrl
       ? ok("API redirect 302", targetUrl)
       : fail("API redirect", `status=${redirectResp.status()} loc=${redirectResp.headers().location}`);

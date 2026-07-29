@@ -26,7 +26,7 @@ func Router(h *Handler, allowedOrigins []string) http.Handler {
 		r.Post("/shorten", h.Create)
 	})
 
-	r.Get("/{code:[A-Za-z0-9_-]+}", h.Redirect)
+	r.Get("/r/{code:[A-Za-z0-9_-]+}", h.Redirect)
 
 	r.NotFound(func(w http.ResponseWriter, req *http.Request) {
 		if wantsHTML(req) {

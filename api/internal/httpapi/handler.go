@@ -74,7 +74,7 @@ func (h *Handler) Create(w http.ResponseWriter, r *http.Request) {
 
 	writeJSON(w, http.StatusCreated, CreateResponse{
 		Code:      link.Code,
-		ShortURL:  h.baseURL + "/" + link.Code,
+		ShortURL:  h.baseURL + "/r/" + link.Code,
 		URL:       link.TargetURL,
 		ExpiresAt: link.ExpiresAt,
 	})

@@ -76,27 +76,27 @@ check "POST with 1h expiry"   "expires_at" "$exp_resp"
 exp_code="$(printf '%s' "$exp_resp" | sed -n 's/.*"code":"\([^"]*\)".*/\1/p')"
 
 # 9. Redirect
-redir_status="$(curl -s -o /dev/null -w "%{http_code}" "$API/${basic_code}")"
-redir_loc="$(curl -s -o /dev/null -w "%{redirect_url}" "$API/${basic_code}")"
+redir_status="$(curl -s -o /dev/null -w "%{http_code}" "$API/r/${basic_code}")"
+redir_loc="$(curl -s -o /dev/null -w "%{redirect_url}" "$API/r/${basic_code}")"
 check "GET redirect 302"      "302" "$redir_status"
 check "GET redirect Location" "smoke-${ts}" "$redir_loc"
 
 # 10. 404 JSON
-check "GET 404 JSON status"   "404" "$(get_status "$API/no-such-${ts}" "application/json")"
-check "GET 404 JSON body"     "link not found" "$(get_body_json "$API/no-such-${ts}")"
+check "GET 404 JSON status"   "404" "$(get_status "$API/r/no-such-${ts}" "application/json")"
+check "GET 404 JSON body"     "link not found" "$(get_body_json "$API/r/no-such-${ts}")"
 
 # 11. 404 HTML
-check "GET 404 HTML status"   "404" "$(get_status "$API/no-such-${ts}" "text/html")"
-check "GET 404 HTML title"    "Link not found" "$(html_title "$API/no-such-${ts}")"
+check "GET 404 HTML status"   "404" "$(get_status "$API/r/no-such-${ts}" "text/html")"
+check "GET 404 HTML title"    "Link not found" "$(html_title "$API/r/no-such-${ts}")"
 
 # 12. Force-expire then 410 (requires local pg)
 if docker exec trimora-pg pg_isready -U trimora >/dev/null 2>&1; then
   docker exec trimora-pg psql -U trimora -d trimora \
     -c "UPDATE links SET expires_at = NOW() - INTERVAL '1 minute' WHERE code = '${exp_code}';" >/dev/null
-  check "GET 410 JSON status" "410" "$(get_status "$API/${exp_code}" "application/json")"
-  check "GET 410 JSON body"   "link expired" "$(get_body_json "$API/${exp_code}")"
-  check "GET 410 HTML status" "410" "$(get_status "$API/${exp_code}" "text/html")"
-  check "GET 410 HTML title"  "Link expired" "$(html_title "$API/${exp_code}")"
+  check "GET 410 JSON status" "410" "$(get_status "$API/r/${exp_code}" "application/json")"
+  check "GET 410 JSON body"   "link expired" "$(get_body_json "$API/r/${exp_code}")"
+  check "GET 410 HTML status" "410" "$(get_status "$API/r/${exp_code}" "text/html")"
+  check "GET 410 HTML title"  "Link expired" "$(html_title "$API/r/${exp_code}")"
 else
   printf "  %s!%s skipping 410 tests (no trimora-pg)\n" "$C_DIM" "$C_RESET"
 fi
